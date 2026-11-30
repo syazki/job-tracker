@@ -40,6 +40,17 @@ npm test                         # wipes and re-migrates jobtracker_test
 
 Or run everything in containers: `docker compose up --build`.
 
+> **Docker Desktop must be running** for any `docker` command. If you see
+> "failed to connect to the docker API", open Docker Desktop and try again.
+
+### Local ports
+
+| Port | Service | Started by |
+|------|---------|------------|
+| 5432 | PostgreSQL (in Docker) | `docker compose up -d db` |
+| 3000 | API (backend) | `npm run dev` |
+| 5173 | Web app (frontend, Week 2) | — |
+
 ## Repository layout
 
 ```
