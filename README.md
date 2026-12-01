@@ -2,7 +2,8 @@
 
 Track internship applications, import job postings with LLM-based extraction, and see how well each resume version matches a posting's required skills.
 
-> **Status:** Week 1: API skeleton, database schema, CI. Live demo: _link after first deploy_
+> **Status:** Week 1 complete. API health check: https://YOUR-URL.onrender.com/health/ready
+> (free hosting: the first request after inactivity can take ~1 minute)
 
 ## Architecture
 

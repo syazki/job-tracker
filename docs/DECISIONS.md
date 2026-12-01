@@ -45,3 +45,10 @@ container; locally Docker Compose provides one. The test DB name must contain
 JSON logs with a per-request ID (`x-request-id`) so one request can be traced
 across log lines, which matters most once the background import worker exists.
 Auth and cookie headers are redacted.
+
+## D8. Hosting: Render (API) + Neon (Postgres)
+Render's free web service builds directly from the existing Dockerfile and
+auto-deploys on push to main. Its free Postgres expires after 30 days, so the
+database is on Neon's free plan instead (no expiry, 1 GB). Both run in US West
+(Oregon) to keep query latency low. Free Render services sleep after
+15 minutes idle, so the first request takes about a minute.
