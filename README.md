@@ -76,6 +76,22 @@ docs/
 
 `users` 1─* `resume_versions` 1─* `applications` (and `users` 1─* `applications`). A composite foreign key ensures an application can only reference a resume owned by the same user. See [`001_init.sql`](apps/api/migrations/001_init.sql).
 
+## API
+
+All endpoints return JSON. Until auth is added, the user is identified by a
+temporary `x-user-id` header (development only, on a feature branch).
+
+| Method | Path | Description | Success | Errors |
+|--------|------|-------------|---------|--------|
+| GET | `/api/applications` | List my applications | `200` list | `401` |
+| POST | `/api/applications` | Create an application | `201` created item | `400`, `401` |
+| GET | `/api/applications/:id` | Get one application | `200` item | `401`, `404` |
+| PATCH | `/api/applications/:id` | Update some fields | `200` updated item | `400`, `401`, `404` |
+| DELETE | `/api/applications/:id` | Delete an application | `204` | `401`, `404` |
+
+Another user's application returns `404`, not `403`, so the API never reveals
+that an ID exists. Dates are returned as `YYYY-MM-DD` strings.
+
 ## Roadmap
 
 - [x] Week 1: API skeleton, schema, Docker Compose, CI

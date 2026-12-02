@@ -36,3 +36,18 @@ even though `test.env.DATABASE_URL` was set in `vitest.config.ts`.
 **Fix:** Set the default on `process.env` at the top of `vitest.config.ts`.
 **Lesson:** Know which process your code runs in. Config that "obviously applies"
 may only apply to some of them.
+
+## 3. Deadlines came back as timestamps, shifted by time zone (2026-12-01)
+**Symptom:** A deadline saved as `2027-01-15` came back from
+`GET /api/applications` as `"2027-01-15T07:00:00.000Z"`.
+**Cause:** The `pg` library converts Postgres `DATE` values into JavaScript
+`Date` objects at local midnight. JSON then writes them in UTC, so the value
+gains a time and an offset. A frontend in another time zone could even show
+the previous day.
+**Fix:** Told `pg` to return `DATE` columns as plain strings
+(`pg.types.setTypeParser` in `db/pool.ts`). Added a test asserting the exact
+`"2027-01-15"` format; it failed before the fix and passes after.
+**Lesson:** Dates without times need special care across languages and time
+zones. Also: the tests originally built their own database pool, so they
+wouldn't have picked up the fix. Tests now use the same `createPool` as the app,
+so they test the real configuration.
