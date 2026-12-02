@@ -1,8 +1,10 @@
 import { randomUUID } from "node:crypto";
-import pg from "pg";
+import type pg from "pg";
+import { createPool } from "../src/db/pool.js";
 
+/** A pool configured exactly like production's, pointed at the test database. */
 export function testPool() {
-  return new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  return createPool(process.env.DATABASE_URL!, false);
 }
 
 export async function createUser(pool: pg.Pool) {
