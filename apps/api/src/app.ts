@@ -4,6 +4,7 @@ import { pinoHttp } from "pino-http";
 import type pg from "pg";
 import type { Logger } from "./logger.js";
 import { healthRouter } from "./routes/health.js";
+import { applicationsRouter } from "./routes/applications.js";
 
 // createApp builds the Express app but does not start listening.
 // Tests import this and drive it with supertest, without opening a real port.
@@ -25,6 +26,7 @@ export function createApp(deps: { pool: pg.Pool; logger: Logger }) {
   );
 
   app.use("/health", healthRouter(deps.pool));
+  app.use("/api/applications", applicationsRouter(deps.pool));
 
   app.get("/api/hello", (_req, res) => {
     res.json({ message: "Job tracker API is running" });
